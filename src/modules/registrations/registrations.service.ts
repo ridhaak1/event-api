@@ -58,6 +58,18 @@ export const registerEmployee = async (activityId: string, employeeId: string) =
 
 // ANNULEREN
 export const cancelRegistration = async (activityId: string, employeeId: string) => {
+  // 1. Activiteit ophalen
+  const [activity] = await db
+    .select({ startsAt: activities.startsAt })
+    .from(activities)
+    .where(eq(activities.id, activityId));
+  if (!activity) throw new NotFoundError(ACTIVITY_NOT_FOUND);
+
+  if (activity.startsAt <= new Date()) {
+    throw new ConflictError("Een inschrijving voor een voorbije activiteit kan niet geannuleerd worden");
+  }
+
+  // 3. Verwijderen
   const [deleted] = await db
     .delete(registrations)
     .where(and(eq(registrations.activityId, activityId), eq(registrations.employeeId, employeeId)))
