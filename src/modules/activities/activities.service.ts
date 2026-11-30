@@ -27,7 +27,7 @@ export const getActivity = async (id: string) => {
   return {
     ...activity,
     registeredCount,
-    availableSpots: activity.maxParticipants - registeredCount,
+    availableSpots: activity.maxParticipants - registeredCount,  //vrij plaatsen
   };
 };
 

@@ -10,7 +10,10 @@ export const CreateActivitySchema = z.object({
   maxParticipants: z.number().int().positive(),
 });
 
-export const UpdateActivitySchema = CreateActivitySchema.partial();
+export const UpdateActivitySchema = CreateActivitySchema.partial().refine(
+  (data) => Object.keys(data).length > 0,
+  "Geef minstens één veld om aan te passen"
+);
 
 export const ActivityIdParamsSchema = z.object({
   id: z.uuid(),
