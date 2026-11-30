@@ -14,8 +14,7 @@ npm run db:seed          # testdata (⚠️ wist eerst alle data)
 npm run dev              # http://localhost:3000/health
 npm run typecheck        # TypeScript-controle
 ```
-
-**Testen:** `npm run db:seed` print de ids en de ids. Plak die regels in Git Bash en volg het testplan onderaan `src/db/seed.ts`. Elke vereiste heeft daar een curl-commando met het verwachte resultaat.
+**Testen:** `npm run db:seed` print de ids van de testdata. Plak die regels in Git Bash en volg het testplan onderaan `src/db/seed.ts`. Elke vereiste heeft daar een curl-commando met het verwachte resultaat.
 
 ## Endpoints
 
