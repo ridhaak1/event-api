@@ -67,6 +67,17 @@ Alle fouten hebben hetzelfde formaat, ook een onbekende route:
 - E-mails worden opgeslagen in kleine letters.
 - `upcoming=true` toont enkel toekomstige activiteiten. Zonder filter, of met `upcoming=false`, krijg je alle activiteiten.
 
+## Tests
+
+```bash
+npm run test
+```
+
+`src/app.test.ts` bevat een API-test met Vitest en `app.inject()`:
+- **Wat:** `POST /activities` met een lege titel geeft `400`, met de boodschap "Titel is verplicht".
+- **Hoe:** `app.inject()` stuurt een request rechtstreeks in de app, zonder server en zonder poort. Dat kan omdat `app.ts` (de app bouwen) en `server.ts` (de app starten) gescheiden zijn.
+- **Geen database nodig:** Zod weigert de input al vóór de service. De test is dus snel en verandert geen data.
+
 ## Met meer tijd
 - Frontend.
 - Geautomatiseerde tests (Vitest + `app.inject`). Daarom zijn `app.ts` en `server.ts` gescheiden.
