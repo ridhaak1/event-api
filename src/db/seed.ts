@@ -18,23 +18,24 @@ const seed = async () => {
   ]).returning();
 
   // 3. Activiteiten
-  const [react, workshop, git] = await db.insert(activities).values([
+  const [react, workshop, git, bowling] = await db.insert(activities).values([
     { title: "React cursus", description: "Basis", type: "opleiding", location: "Gent", startsAt: days(7), maxParticipants: 10 },
     { title: "Workshop", description: "Volzet", type: "opleiding", location: "Brussel", startsAt: days(10), maxParticipants: 2 },
     { title: "Git basics", description: "Voorbij", type: "opleiding", location: "Online", startsAt: days(-7), maxParticipants: 15 },
     { title: "Bowling", description: "Teamavond", type: "teamevent", location: "Antwerpen", startsAt: days(14), maxParticipants: 20 },
   ]).returning();
 
-  if (!sara || !tom || !emma || !react || !workshop || !git) throw new Error("Seed mislukt");
+  if (!sara || !tom || !emma || !react || !workshop || !git || !bowling) throw new Error("Seed mislukt");
 
-  // 4. Inschrijvingen (workshop 2/2 = volzet)
+  // 4. Inschrijvingen
   await db.insert(registrations).values([
     { activityId: react.id, employeeId: sara.id },
-    { activityId: workshop.id, employeeId: sara.id },
+    { activityId: workshop.id, employeeId: sara.id }, // workshop 2/2 = volzet
     { activityId: workshop.id, employeeId: tom.id },
+    { activityId: git.id, employeeId: tom.id },       // voorbij: annuleren wordt geweigerd
   ]);
 
-  console.log(`REACT=${react.id}\nWORKSHOP=${workshop.id}\nGIT=${git.id}\nEMMA=${emma.id}`);
+  console.log(`J="Content-Type: application/json"\nREACT=${react.id}\nWORKSHOP=${workshop.id}\nGIT=${git.id}\nBOWLING=${bowling.id}\nEMMA=${emma.id}\nTOM=${tom.id}`);
 };
 
 seed()
@@ -44,9 +45,8 @@ seed()
 /*
 =====================================================================
  TESTEN
- 1. npx tsx src/db/seed.ts        → kopieer de 4 regels naar Git Bash
- 2. npx tsx watch src/server.ts   (in een 2de terminal)
- 3. Plak de commando's hieronder in Git Bash
+ 1. npx tsx src/db/seed.ts        
+ 2. npx tsx watch src/server.ts   (in een 2de terminal, open laten)
 =====================================================================
 
 J="Content-Type: application/json"
@@ -63,8 +63,7 @@ curl -i -X POST localhost:3000/activities -H "$J" -d '{"title":""}'             
 # ── MEDEWERKERS ───────────────────────────────
 curl localhost:3000/employees                                    # 200 lijst
 curl localhost:3000/employees/$EMMA                              # 200 detail
-curl -i -X POST localhost:3000/employees -H "$J" -d '{"firstName":"Jan","lastName":"Vos","email":"jan@firma.be"}'   # 201
-curl -i -X POST localhost:3000/employees -H "$J" -d '{"firstName":"X","lastName":"Y","email":"JAN@firma.be"}'      # 409 e-mail bestaat
+curl -i -X POST localhost:3000/employees -H "$J" -d '{"firstName":"Jan","lastName":"Vos","email":"jan@firma.be"}'   # 201 x2 email bestaat al
 curl -i -X PATCH localhost:3000/employees/$EMMA -H "$J" -d '{"lastName":"Peeters"}'                                # 200
 
 # ── INSCHRIJVINGEN + REGELS ───────────────────
@@ -75,10 +74,11 @@ curl -i -X POST localhost:3000/activities/$GIT/registrations -H "$J" -d "{\"empl
 curl localhost:3000/activities/$REACT/registrations             # 200 deelnemers
 curl localhost:3000/employees/$EMMA/activities                  # 200 activiteiten van Emma
 curl -i -X DELETE localhost:3000/activities/$REACT/registrations/$EMMA   # 204 geannuleerd
+curl -i -X DELETE localhost:3000/activities/$GIT/registrations/$TOM      # 409 voorbij, niet annuleren
 
 # ── VERWIJDEREN ───────────────────────────────
 curl -i -X DELETE localhost:3000/activities/$REACT              # 409 heeft nog inschrijvingen (Sara)
-curl -i -X DELETE localhost:3000/activities/$GIT                # 204
+curl -i -X DELETE localhost:3000/activities/$BOWLING            # 204
 curl -i -X DELETE localhost:3000/employees/$EMMA                # 204
 
  Opnieuw beginnen? → npx tsx src/db/seed.ts (wist eerst alle data)

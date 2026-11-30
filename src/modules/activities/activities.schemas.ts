@@ -14,7 +14,8 @@ export const CreateActivitySchema = z.object({
   maxParticipants: z
     .number({ error: "Max aantal deelnemers moet een getal zijn" })
     .int("Max aantal deelnemers moet een geheel getal zijn")
-    .positive("Max aantal deelnemers moet groter dan 0 zijn"),
+    .positive("Max aantal deelnemers moet groter dan 0 zijn")
+    .max(10000, "Max aantal deelnemers mag maximaal 10000 zijn"),
 });
 
 export const UpdateActivitySchema = CreateActivitySchema.partial().refine(

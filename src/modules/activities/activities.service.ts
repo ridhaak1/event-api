@@ -39,9 +39,32 @@ export const createActivity = async (input: CreateActivityInput) => {
 
 // AANPASSEN
 export const updateActivity = async (id: string, input: UpdateActivityInput) => {
-  const [activity] = await db.update(activities).set(input).where(eq(activities.id, id)).returning();
-  if (!activity) throw new NotFoundError("Activiteit niet gevonden");
-  return activity;
+  return db.transaction(async (tx) => {
+    const [current] = await tx
+      .select({ id: activities.id })
+      .from(activities)
+      .where(eq(activities.id, id))
+      .for("update");
+    if (!current) throw new NotFoundError("Activiteit niet gevonden");
+
+    if (input.maxParticipants !== undefined) {
+      const [result] = await tx
+        .select({ count: count() })
+        .from(registrations)
+        .where(eq(registrations.activityId, id));
+      const registeredCount = result?.count ?? 0;
+
+      if (input.maxParticipants < registeredCount) {
+        throw new ConflictError(
+          `Max aantal deelnemers kan niet lager zijn dan het aantal inschrijvingen (${registeredCount})`
+        );
+      }
+    }
+
+    // 3. Aanpassen
+    const [activity] = await tx.update(activities).set(input).where(eq(activities.id, id)).returning();
+    return activity;
+  });
 };
 
 // VERWIJDEREN
