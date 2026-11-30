@@ -1,13 +1,20 @@
 import { z } from "zod";
 import { activityType } from "../../db/schema.js";
 
+const requiredText = (message: string) => z.string({ error: message }).trim().min(1, message);
+
 export const CreateActivitySchema = z.object({
-  title: z.string().trim().min(1),
-  description: z.string().trim().min(1),
-  type: z.enum(activityType.enumValues),
-  location: z.string().trim().min(1),
-  startsAt: z.coerce.date().refine((date) => date > new Date(), "Datum moet in de toekomst liggen"),
-  maxParticipants: z.number().int().positive(),
+  title: requiredText("Titel is verplicht"),
+  description: requiredText("Omschrijving is verplicht"),
+  type: z.enum(activityType.enumValues, { error: "Type moet 'opleiding' of 'teamevent' zijn" }),
+  location: requiredText("Locatie is verplicht"),
+  startsAt: z.coerce
+    .date({ error: "Ongeldige datum" })
+    .refine((date) => date > new Date(), "Datum moet in de toekomst liggen"),
+  maxParticipants: z
+    .number({ error: "Max aantal deelnemers moet een getal zijn" })
+    .int("Max aantal deelnemers moet een geheel getal zijn")
+    .positive("Max aantal deelnemers moet groter dan 0 zijn"),
 });
 
 export const UpdateActivitySchema = CreateActivitySchema.partial().refine(
@@ -16,13 +23,13 @@ export const UpdateActivitySchema = CreateActivitySchema.partial().refine(
 );
 
 export const ActivityIdParamsSchema = z.object({
-  id: z.uuid(),
+  id: z.uuid("Ongeldig id"),
 });
 
 export const ListActivitiesQuerySchema = z.object({
-  type: z.enum(activityType.enumValues).optional(),
+  type: z.enum(activityType.enumValues, { error: "Type moet 'opleiding' of 'teamevent' zijn" }).optional(),
   upcoming: z
-    .enum(["true", "false"])
+    .enum(["true", "false"], { error: "upcoming moet 'true' of 'false' zijn" })
     .transform((value) => value === "true")
     .optional(),
 });
