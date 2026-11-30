@@ -35,7 +35,7 @@ const seed = async () => {
     { activityId: git.id, employeeId: tom.id },       // voorbij: annuleren wordt geweigerd
   ]);
 
-  console.log(`J="Content-Type: application/json"\nREACT=${react.id}\nWORKSHOP=${workshop.id}\nGIT=${git.id}\nBOWLING=${bowling.id}\nEMMA=${emma.id}\nTOM=${tom.id}`);
+  console.log(`REACT=${react.id}\nWORKSHOP=${workshop.id}\nGIT=${git.id}\nBOWLING=${bowling.id}\nEMMA=${emma.id}\nTOM=${tom.id}`);
 };
 
 seed()
@@ -56,21 +56,21 @@ curl localhost:3000/activities                                   # 200 lijst
 curl "localhost:3000/activities?type=teamevent"                  # 200 alleen Bowling
 curl "localhost:3000/activities?upcoming=true"                   # 200 zonder Git basics
 curl localhost:3000/activities/$WORKSHOP                         # 200 availableSpots: 0
-curl -i -X POST localhost:3000/activities -H "$J" -d '{"title":"Nieuw","description":"x","type":"teamevent","location":"Gent","startsAt":"2027-01-10T10:00:00Z","maxParticipants":5}'   # 201
-curl -i -X PATCH localhost:3000/activities/$REACT -H "$J" -d '{"location":"Brussel"}'   # 200
-curl -i -X POST localhost:3000/activities -H "$J" -d '{"title":""}'                     # 400 boodschappen
+curl -i -X POST localhost:3000/activities -H "Content-Type: application/json" -d '{"title":"Nieuw","description":"x","type":"teamevent","location":"Gent","startsAt":"2027-01-10T10:00:00Z","maxParticipants":5}'   # 201
+curl -i -X PATCH localhost:3000/activities/$REACT -H "Content-Type: application/json" -d '{"location":"Brussel"}'   # 200
+curl -i -X POST localhost:3000/activities -H "Content-Type: application/json" -d '{"title":""}'                     # 400 boodschappen
 
 # ── MEDEWERKERS ───────────────────────────────
 curl localhost:3000/employees                                    # 200 lijst
 curl localhost:3000/employees/$EMMA                              # 200 detail
-curl -i -X POST localhost:3000/employees -H "$J" -d '{"firstName":"Jan","lastName":"Vos","email":"jan@firma.be"}'   # 201 x2 email bestaat al
-curl -i -X PATCH localhost:3000/employees/$EMMA -H "$J" -d '{"lastName":"Peeters"}'                                # 200
+curl -i -X POST localhost:3000/employees -H "Content-Type: application/json" -d '{"firstName":"Jan","lastName":"Vos","email":"jan@firma.be"}'   # 201 x2 email bestaat al
+curl -i -X PATCH localhost:3000/employees/$EMMA -H "Content-Type: application/json" -d '{"lastName":"Peeters"}'                                # 200
 
 # ── INSCHRIJVINGEN + REGELS ───────────────────
-curl -i -X POST localhost:3000/activities/$REACT/registrations -H "$J" -d "{\"employeeId\":\"$EMMA\"}"      # 201
-curl -i -X POST localhost:3000/activities/$REACT/registrations -H "$J" -d "{\"employeeId\":\"$EMMA\"}"      # 409 al ingeschreven
-curl -i -X POST localhost:3000/activities/$WORKSHOP/registrations -H "$J" -d "{\"employeeId\":\"$EMMA\"}"   # 409 volzet
-curl -i -X POST localhost:3000/activities/$GIT/registrations -H "$J" -d "{\"employeeId\":\"$EMMA\"}"        # 409 voorbij
+curl -i -X POST localhost:3000/activities/$REACT/registrations -H "Content-Type: application/json" -d "{\"employeeId\":\"$EMMA\"}"      # 201
+curl -i -X POST localhost:3000/activities/$REACT/registrations -H "Content-Type: application/json" -d "{\"employeeId\":\"$EMMA\"}"      # 409 al ingeschreven
+curl -i -X POST localhost:3000/activities/$WORKSHOP/registrations -H "Content-Type: application/json" -d "{\"employeeId\":\"$EMMA\"}"   # 409 volzet
+curl -i -X POST localhost:3000/activities/$GIT/registrations -H "Content-Type: application/json" -d "{\"employeeId\":\"$EMMA\"}"        # 409 voorbij
 curl localhost:3000/activities/$REACT/registrations             # 200 deelnemers
 curl localhost:3000/employees/$EMMA/activities                  # 200 activiteiten van Emma
 curl -i -X DELETE localhost:3000/activities/$REACT/registrations/$EMMA   # 204 geannuleerd
