@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { activityType } from "../../db/schema.js";
+import { activityType } from "../db/schema.js";
 
 const requiredText = (message: string) => z.string({ error: message }).trim().min(1, message);
 

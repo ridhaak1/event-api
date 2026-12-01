@@ -1,7 +1,7 @@
 import { and, asc, count, eq, getTableColumns } from "drizzle-orm";
-import { db } from "../../db/client.js";
-import { activities, employees, registrations } from "../../db/schema.js";
-import { ConflictError, NotFoundError, getPgErrorCode, PG_UNIQUE_VIOLATION, PG_FOREIGN_KEY_VIOLATION } from "../../lib/errors.js";
+import { db } from "../db/client.js";
+import { activities, employees, registrations } from "../db/schema.js";
+import { ConflictError, NotFoundError, getPgErrorCode, PG_UNIQUE_VIOLATION, PG_FOREIGN_KEY_VIOLATION } from "../lib/errors.js";
 
 const ACTIVITY_NOT_FOUND = "Activiteit niet gevonden";
 const EMPLOYEE_NOT_FOUND = "Medewerker niet gevonden";

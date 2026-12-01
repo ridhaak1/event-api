@@ -1,13 +1,13 @@
 import type { FastifyInstance } from "fastify";
-import { ActivityIdParamsSchema } from "../modules/activities/activities.schemas.js";
-import { EmployeeIdParamsSchema } from "../modules/employees/employees.schemas.js";
-import { CancelRegistrationParamsSchema, RegisterBodySchema } from "../modules/registrations/registrations.schemas.js";
+import { ActivityIdParamsSchema } from "../schemas/activities.schemas.js";
+import { EmployeeIdParamsSchema } from "../schemas/employees.schemas.js";
+import { CancelRegistrationParamsSchema, RegisterBodySchema } from "../schemas/registrations.schemas.js";
 import {
   cancelRegistration,
   listEmployeeActivities,
   listParticipants,
   registerEmployee,
-} from "../modules/registrations/registrations.service.js";
+} from "../services/registrations.service.js";
 
 export const registrationsRoutes = async (app: FastifyInstance) => {
   // Inschrijven

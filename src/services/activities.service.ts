@@ -1,8 +1,8 @@
 import { and, asc, count, eq, gt, type SQL } from "drizzle-orm";
-import { db } from "../../db/client.js";
-import { activities, registrations } from "../../db/schema.js";
-import { ConflictError, NotFoundError, getPgErrorCode, PG_FOREIGN_KEY_VIOLATION } from "../../lib/errors.js";
-import type { CreateActivityInput, UpdateActivityInput, ListActivitiesQuery } from "./activities.schemas.js";
+import { db } from "../db/client.js";
+import { activities, registrations } from "../db/schema.js";
+import { ConflictError, NotFoundError, getPgErrorCode, PG_FOREIGN_KEY_VIOLATION } from "../lib/errors.js";
+import type { CreateActivityInput, UpdateActivityInput, ListActivitiesQuery } from "../schemas/activities.schemas.js";
 
 // LIJST + filters
 export const listActivities = async (query: ListActivitiesQuery) => {
