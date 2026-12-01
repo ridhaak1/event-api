@@ -37,10 +37,27 @@ Alle fouten hebben hetzelfde formaat, ook een onbekende route:
 { "error": "Ongeldige invoer", "details": [{ "field": "title", "message": "Titel is verplicht" }] }
 ```
 
+## Projectstructuur
+
+```
+src/
+├── server.ts → start de server
+├── app.ts → bouwt de app: error handler, 404, routes
+├── routes/ → HTTP: request lezen, valideren, response sturen
+├── services/ → businessregels, weten niets van HTTP
+├── schemas/ → Zod-schema's voor validatie aan de grens
+├── db/ → Drizzle schema, client en seed
+└── lib/ → gedeelde helpers (errors)
+```
+
+- Elke laag hangt alleen af van de laag eronder: routes → services → db.
+- Elke map heeft een `index.ts` als enige toegangspunt. Importeer van buiten de map
+  altijd via `index.js`; binnen dezelfde map rechtstreeks via het bestand.
+
 ## Keuzes
 
 **Structuur**
-- Per module (`activities`, `employees`, `registrations`): `schemas` → `service` → `routes`.
+- Per laag een map (`schemas/`, `services/`, `routes/`), met één bestand per domein (`activities`, `employees`, `registrations`).
 - Routes kennen HTTP, services de business rules. Geen repository-laag: Drizzle is al de data-laag.
 - Eigen errors (`NotFoundError`, `ConflictError`) worden in één centrale error handler omgezet naar statuscodes.
 - Database-fouten (unique `23505`, foreign key `23503`) worden vertaald naar `409` of `404`, nooit naar `500`.
