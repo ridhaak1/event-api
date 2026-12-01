@@ -17,12 +17,14 @@ export const registerEmployee = async (activityId: string, employeeId: string) =
         .from(activities)
         .where(eq(activities.id, activityId))
         .for("update");
+
       if (!activity) throw new NotFoundError(ACTIVITY_NOT_FOUND);
 
       const [employee] = await tx
         .select({ id: employees.id })
         .from(employees)
         .where(eq(employees.id, employeeId));
+
       if (!employee) throw new NotFoundError(EMPLOYEE_NOT_FOUND);
 
       if (activity.startsAt <= new Date()) {

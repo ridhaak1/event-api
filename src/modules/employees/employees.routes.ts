@@ -14,9 +14,7 @@ import {
 
 export const employeesRoutes = async (app: FastifyInstance) => {
   // Lijst
-  app.get("/employees", async () => {
-    return listEmployees();
-  });
+  app.get("/employees", async () => listEmployees());
 
   // Detail
   app.get("/employees/:id", async (request) => {

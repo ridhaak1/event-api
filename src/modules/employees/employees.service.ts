@@ -8,9 +8,8 @@ const EMAIL_TAKEN = "Er bestaat al een medewerker met dit e-mailadres";
 const NOT_FOUND = "Medewerker niet gevonden";
 
 // LIJST
-export const listEmployees = async () => {
-  return db.select().from(employees).orderBy(asc(employees.lastName), asc(employees.firstName));
-};
+export const listEmployees = async () =>
+  db.select().from(employees).orderBy(asc(employees.lastName), asc(employees.firstName));
 
 // DETAIL
 export const getEmployee = async (id: string) => {

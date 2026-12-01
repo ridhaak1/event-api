@@ -38,8 +38,8 @@ export const createActivity = async (input: CreateActivityInput) => {
 };
 
 // AANPASSEN
-export const updateActivity = async (id: string, input: UpdateActivityInput) => {
-  return db.transaction(async (tx) => {
+export const updateActivity = async (id: string, input: UpdateActivityInput) => 
+  db.transaction(async (tx) => {
     const [current] = await tx
       .select({ id: activities.id })
       .from(activities)
@@ -65,7 +65,6 @@ export const updateActivity = async (id: string, input: UpdateActivityInput) => 
     const [activity] = await tx.update(activities).set(input).where(eq(activities.id, id)).returning();
     return activity;
   });
-};
 
 // VERWIJDEREN
 export const deleteActivity = async (id: string) => {
