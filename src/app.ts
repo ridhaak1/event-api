@@ -1,9 +1,7 @@
 import Fastify from "fastify";
 import { ZodError } from "zod";
 import { NotFoundError, ConflictError } from "./lib/errors.js";
-import { activitiesRoutes } from "./routes/activities.routes.js";
-import { employeesRoutes } from "./routes/employees.routes.js";
-import { registrationsRoutes } from "./routes/registrations.routes.js";
+import { registerRoutes } from "./routes/index.js";
 
 export const buildApp = () => {
   const app = Fastify({ logger: true });
@@ -44,9 +42,7 @@ export const buildApp = () => {
   });
 
   // Routes
-  app.register(activitiesRoutes);
-  app.register(employeesRoutes);
-  app.register(registrationsRoutes);
+  registerRoutes(app);
 
   return app;
 };

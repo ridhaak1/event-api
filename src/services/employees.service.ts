@@ -2,7 +2,7 @@ import { asc, eq } from "drizzle-orm";
 import { db } from "../db/client.js";
 import { employees } from "../db/schema.js";
 import { ConflictError, NotFoundError, getPgErrorCode, PG_UNIQUE_VIOLATION } from "../lib/errors.js";
-import type { CreateEmployeeInput, UpdateEmployeeInput } from "../schemas/employees.schemas.js";
+import type { CreateEmployeeInput, UpdateEmployeeInput } from "../schemas/index.js";
 
 const EMAIL_TAKEN = "Er bestaat al een medewerker met dit e-mailadres";
 const NOT_FOUND = "Medewerker niet gevonden";
