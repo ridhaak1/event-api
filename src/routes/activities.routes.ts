@@ -4,14 +4,14 @@ import {
   CreateActivitySchema,
   ListActivitiesQuerySchema,
   UpdateActivitySchema,
-} from "./activities.schemas.js";
+} from "../modules/activities/activities.schemas.js";
 import {
   createActivity,
   deleteActivity,
   getActivity,
   listActivities,
   updateActivity,
-} from "./activities.service.js";
+} from "../modules/activities/activities.service.js";
 
 export const activitiesRoutes = async (app: FastifyInstance) => {
   // Lijst + filters

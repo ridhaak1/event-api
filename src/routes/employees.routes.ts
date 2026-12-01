@@ -3,14 +3,14 @@ import {
   CreateEmployeeSchema,
   EmployeeIdParamsSchema,
   UpdateEmployeeSchema,
-} from "./employees.schemas.js";
+} from "../modules/employees/employees.schemas.js";
 import {
   createEmployee,
   deleteEmployee,
   getEmployee,
   listEmployees,
   updateEmployee,
-} from "./employees.service.js";
+} from "../modules/employees/employees.service.js";
 
 export const employeesRoutes = async (app: FastifyInstance) => {
   // Lijst
