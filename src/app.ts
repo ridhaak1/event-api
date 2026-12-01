@@ -37,11 +37,10 @@ export const buildApp = () => {
     return reply.code(500).send({ error: "Interne serverfout" });
   });
 
-  app.setNotFoundHandler((request, reply) => {
-    return reply.code(404).send({ error: "Route niet gevonden" });
-  });
+  app.setNotFoundHandler((_request, reply) =>
+    reply.code(404).send({ error: "Route niet gevonden" })
+  );
 
-  // Routes
   registerRoutes(app);
 
   return app;
